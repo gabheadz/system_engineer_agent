@@ -28,6 +28,32 @@ def test_python_by_pyproject(tmp_path):
     assert detect_stack(tmp_path) == "python"
 
 
+def test_angular_by_angular_json(tmp_path):
+    (tmp_path / "angular.json").write_text("{}")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "app.component.ts").write_text("")
+    assert detect_stack(tmp_path) == "angular"
+
+
+def test_angular_by_ng_package(tmp_path):
+    (tmp_path / "ng-package.json").write_text("{}")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "lib.ts").write_text("")
+    assert detect_stack(tmp_path) == "angular"
+
+
+def test_angular_ignores_build_output(tmp_path):
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "angular.json").write_text("{}")
+    (dist / "bundle.d.ts").write_text("")
+    cache = tmp_path / ".angular" / "cache"
+    cache.mkdir(parents=True)
+    (cache / "angular.json").write_text("{}")
+    (cache / "generated.ts").write_text("")
+    assert detect_stack(tmp_path) is None
+
+
 def test_unknown(tmp_path):
     (tmp_path / "readme.txt").write_text("")
     assert detect_stack(tmp_path) is None

@@ -5,7 +5,8 @@ from pathlib import Path
 
 SKIP_DIRS = {
     ".git", "node_modules", "_build", "deps", "target", "build", ".gradle",
-    ".idea", ".elixir_ls", "__pycache__", ".venv", "acceptance_test"
+    ".idea", ".elixir_ls", "__pycache__", ".venv", "acceptance_test",
+    "dist", ".angular",
 }
 
 # stack -> (marker build files, source extensions); order = detection priority
@@ -13,6 +14,7 @@ STACK_MARKERS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "java": (("pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle"), (".java",)),
     "elixir": (("mix.exs",), (".ex", ".exs")),
     "python": (("pyproject.toml", "requirements.txt", "setup.py"), (".py",)),
+    "angular": (("angular.json", "ng-package.json"), ()),
 }
 
 
