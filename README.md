@@ -1,8 +1,9 @@
 # system-engineer-agent
 
-Analyzes software components (Java, Elixir) with stack-specialized Claude agents built on the
-Claude Agent SDK. Specialists never read source files directly: they index the component into the
-`codebase-memory-mcp` knowledge graph and query it, pulling at most 15 code snippets to confirm findings.
+Analyzes software components (Java, Elixir, Python, Angular) with stack-specialized Claude agents
+built on the Claude Agent SDK. Specialists never read source files directly: they index the
+component into the `codebase-memory-mcp` knowledge graph and query it, pulling at most 15 code
+snippets to confirm findings.
 
 ## Setup
 

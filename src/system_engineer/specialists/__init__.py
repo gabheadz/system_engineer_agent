@@ -34,6 +34,7 @@ SPECIALISTS: dict[str, SpecialistSpec] = {
     "java": SpecialistSpec("java", "java.md"),
     "elixir": SpecialistSpec("elixir", "elixir.md"),
     "python": SpecialistSpec("python", "python.md"),
+    "angular": SpecialistSpec("angular", "angular.md"),
 }
 
 
